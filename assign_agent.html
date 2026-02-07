@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign/Reassign Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2 class="my-4">Assign/Reassign Agent to Lead</h2>
+        <form method="POST" action="{{ url_for('assign_agent', lead_id=lead_id) }}">
+            <div class="form-group">
+                <label for="agent">Select Agent</label>
+                <select name="agent_id" id="agent" class="form-control" required>
+                    {% for agent in agents %}
+                    <option value="{{ agent[0] }}">{{ agent[1] }} {{ agent[2] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% if lead_assigned %}
+                <button type="submit" class="btn btn-primary">Reassign Agent</button>
+            {% else %}
+                <button type="submit" class="btn btn-primary">Assign Agent</button>
+            {% endif %}
+        </form>
+    </div>
+</body>
+</html>

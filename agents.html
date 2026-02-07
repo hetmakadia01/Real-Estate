@@ -1,0 +1,439 @@
+{% extends "base.html" %}
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Royal Estate - Free Bootstrap 4 Template by Colorlib</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+
+	<link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
+	<link rel="stylesheet" href="css/animate.css">
+
+	<link rel="stylesheet" href="css/owl.carousel.min.css">
+	<link rel="stylesheet" href="css/owl.theme.default.min.css">
+	<link rel="stylesheet" href="css/magnific-popup.css">
+
+	<link rel="stylesheet" href="css/aos.css">
+
+	<link rel="stylesheet" href="css/ionicons.min.css">
+
+	<link rel="stylesheet" href="css/bootstrap-datepicker.css">
+	<link rel="stylesheet" href="css/jquery.timepicker.css">
+
+
+	<link rel="stylesheet" href="css/flaticon.css">
+	<link rel="stylesheet" href="css/icomoon.css">
+	<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+	<div class="top">
+		<div class="container">
+			<div class="row d-flex align-items-center">
+				<div class="col">
+					<p class="social d-flex">
+						<a href="#"><span class="icon-facebook"></span></a>
+						<a href="https://x.com/MohammedPaleka4?t=O-YSf1wc3xgbPYLHvfdYGg&s=09"><span class="icon-twitter"></span></a>
+						<a href="https://www.instagram.com/hetmakadia01?utm_source=qr&igsh=dTBkc2I2Zmo3NXQz "><span class="icon-instagram"></span></a>
+				
+					</p>
+				</div>
+				<div class="col d-flex justify-content-end">
+					<p class="num"><span class="icon-phone"></span> +1 305-555-7890</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+		<div class="container">
+			<a class="navbar-brand" href="index.html">Elite<span> Mansions</span></a>
+			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+				aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="oi oi-menu"></span> Menu
+			</button>
+
+			<div class="collapse navbar-collapse" id="ftco-nav">
+				<ul class="navbar-nav ml-auto">
+					<li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+					<li class="nav-item"><a href="property.html" class="nav-link">Property</a></li>
+					<li class="nav-item active"><a href="agents.html" class="nav-link">Agents</a></li>
+					<li class="nav-item"><a href="about.html" class="nav-link">About</a></li> -->
+					<!--
+			   <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>  -->
+			<!--		<li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+					<li class="nav-item cta"><a href="http://127.0.0.1:5000/" class="nav-link ml-lg-2"><span
+								class="icon-user"></span> Login</a></li> -->
+					<!--   <li class="nav-item cta"><a href="contact.html" class="nav-link ml-lg-2"><span class="icon-user"></span> Sign-In</a></li>
+	          <li class="nav-item cta cta-colored"><a href="contact.html" class="nav-link"><span class="icon-pencil"></span> Sign-Up</a></li> -->
+<!--
+				</ul>
+			</div>
+		</div>
+	</nav> -->
+	<!-- END nav -->
+	{% block content %}
+	{% set image_url = url_for('static', filename='images/bg_1.jpg') %}
+	<div class="hero-wrap" style="background-image: url('{{ image_url }}');">
+		<div class="overlay"></div>
+		<div class="container">
+			<div class="row no-gutters slider-text align-items-center justify-content-center">
+				<div class="col-md-9 ftco-animate text-center">
+					<p class="breadcrumbs"><span class="mr-2"><a href="http://127.0.0.1:5000/">Home</a></span> <span>Agents</span>
+					</p>
+					<h1 class="mb-3 bread">Agents</h1>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<section class="ftco-section bg-light">
+		<div class="container">
+			<div class="row">
+				{% for agent in agents %}
+    <div class="col-md-6 col-lg-3 ftco-animate">
+        <div class="staff">
+            {% set image_url = url_for('static', filename='uploads/' + (agent[9] or 'default.jpg')) %}
+            <div class="img" style="background-image: url('{{ image_url }}');"></div>
+            <div class="text pt-4">
+                <h3>{{ agent[1] }} {{ agent[3] }}</h3>
+                <span class="position mb-2">{{ agent[12] }} Experience</span>
+                <p>{{ agent[13] }}</p>
+                <ul class="ftco-social d-flex flex-column">
+                    <li class="ftco-animate-email mb-2"><a href="mailto:{{ agent[5] }}"><span class="icon-envelope">{{ agent[5] }}</span></a></li>
+                    <li class="ftco-animate-call"><a href="tel:{{ agent[6] }}"><span class="icon-phone">{{ agent[6] }}</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+		<!--		{% for agent in agents %}
+				<div class="col-md-6 col-lg-3 ftco-animate">
+					<div class="staff">
+						{% set image_url = url_for('static', filename='uploads/' + (agent.profile_photo or 'default.jpg')) %}
+						<div class="img" style="background-image: url('{{ image_url }}');"></div>
+						<div class="text pt-4">
+							<h3>{{ agent['first_name'] }} {{ agent['last_name'] }}</h3>
+							<span class="position mb-2">{{ agent['experience'] }} Listings</span>
+							<p>{{ agent['specialization'] }}</p>
+							<ul class="ftco-social d-flex">
+								<li class="ftco-animate-email"><a href="mailto:{{ agent['email'] }}"><span class="icon-envelope">{{ agent['email'] }}</span></a></li>
+								<li class="ftco-animate-call"><a href="tel:{{ agent['phone'] }}"><span class="icon-phone">{{ agent['phone'] }}</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				{% endfor %} -->
+			</div>
+	
+			<!-- Pagination Section -->
+			<div class="row mt-5">
+				<div class="col text-center">
+					<div class="block-27">
+						<ul>
+							{% if page == 1 %}
+                    <li><a href="{{ url_for('agents', page=1) }}">&lt;</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('agents', page=page-1) }}">&lt;</a></li>
+                {% endif %}
+                {% for p in range(1, num_pages+1) %}
+                    {% if p == page %}
+                        <li class="active"><span>{{ p }}</span></li>
+                    {% else %}
+                        <li><a href="{{ url_for('agents', page=p) }}">{{ p }}</a></li>
+                    {% endif %}
+                {% endfor %}
+                {% if page < num_pages %}
+                    <li><a href="{{ url_for('agents', page=page+1) }}">&gt;</a></li>
+                {% endif %}
+						</ul>
+					</div>
+				</div>
+			</div>
+	<!--		<div class="row mt-5">
+				<div class="col text-center">
+					<div class="block-27">
+						<ul>
+							<li><a href="{{ url_for('agents', page=1) }}">&lt;</a></li>
+							<li class="active"><span>1</span></li>
+							<li><a href="{{ url_for('agents', page=2) }}">2</a></li>
+							<li><a href="{{ url_for('agents', page=2) }}">&gt;</a></li>
+						</ul>
+					</div>
+				</div>
+			</div> -->
+		</div>
+	</section>
+	
+<!--	<section class="ftco-section bg-light">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 col-lg-3 ftco-animate">
+					<div class="staff">
+						<div class="img" style="background-image: url(Newimages/Agent1.jpg);"></div>
+						<div class="text pt-4">
+							<h3>Jane Doe</h3>
+							<span class="position mb-2">4 Listing</span>
+							<p>I work hard and love reading classic books and walking in nature on weekends.</p>
+							<ul class="ftco-social d-flex">
+								<li class="ftco-animate-email"><a href="mailto:janedoe@gmail.com"><span class="icon-envelope">
+											janedoe@gmail.com</span></a></li>
+								<li class="ftco-animate-call-jane"><a href="#"><span class="icon-phone"><a
+												href="tel:(813) 555-2143"> (813) 555-2143</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 ftco-animate">
+					<div class="staff">
+						<div class="img" style="background-image: url(Newimages/Agent2.jpg);"></div>
+						<div class="text pt-4">
+							<h3>John Smith</h3>
+							<span class="position mb-2">7 Listing</span>
+							<p>I am a dedicated worker who enjoys cooking and having quiet dinners with friends.</p>
+							<ul class="ftco-social d-flex">
+								<li class="ftco-animate-email"><a href="mailto:johnsmith@gmail.com"><span class="icon-envelope">
+											johnsmith@gmail.com</span></a></li>
+								<li class="ftco-animate-call-john"><a href="#"><span class="icon-phone"><a
+												href="tel:(321) 555-8820"> (321) 555-8820</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 ftco-animate">
+					<div class="staff">
+						<div class="img" style="background-image: url(Newimages/Agent3.jpg);"></div>
+						<div class="text pt-4">
+							<h3>Emma Johnson</h3>
+							<span class="position mb-2">6 Listing</span>
+							<p>I work hard but relax by gardening and reading mystery books. When at home, love trying
+								new receipes.</p>
+							<ul class="ftco-social d-flex">
+								<li class="ftco-animate-email"><a href="mailto:emmajohnson@gmail.com"><span class="icon-envelope">
+											emmajohnson@gmail.com</span></a></li>
+								<li class="ftco-animate-call-emma"><a href="#"><span class="icon-phone"><a
+												href="tel:(239) 555-7645"> (239) 555-7645</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 ftco-animate">
+					<div class="staff">
+						<div class="img" style="background-image: url(Newimages/Agent4_1.jpg);"></div>
+						<div class="text pt-4">
+							<h3>Michael Brown</h3>
+							<span class="position mb-2">5 Listing</span>
+							<p>I am driven, but I love hiking in the mountains and playing games with my family.</p>
+							<ul class="ftco-social d-flex">
+								<li class="ftco-animate-email"><a href="mailto:michaelbrown@gmail.com"><span class="icon-envelope">
+											michaelbrown@gmail.com</span></a></li>
+								<li class="ftco-animate-call-michael"><a href="#"><span class="icon-phone"><a
+												href="tel:(561) 555-0198"> (561) 555-0198</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 ftco-animate">
+					<div class="staff">
+						<div class="img" style="background-image: url(Newimages/Agent5_1.jpg);"></div>
+						<div class="text pt-4">
+							<h3>Olivia Davis</h3>
+							<span class="position mb-2">8 Listing</span>
+							<p>I am energetic, but I find peace in baking desserts and having cozy nights with my cat.
+							</p>
+							<ul class="ftco-social d-flex">
+								<li class="ftco-animate-email"><a href="mailto:oliviadavis@gmail.com"><span class="icon-envelope">
+											oliviadavis@gmail.com</span></a></li>
+								<li class="ftco-animate-call-olivia"><a href="#"><span class="icon-phone"><a
+												href="tel:(407) 555-4456"> (407)
+												555-4456</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 ftco-animate">
+					<div class="staff">
+						<div class="img" style="background-image: url(Newimages/Agent7_1.png);"></div>
+						<div class="text pt-4">
+							<h3>William Garcia</h3>
+							<span class="position mb-2">4 Listing</span>
+							<p>I stay focused at work, but I love playing guitar and taking long walks along the beach.
+							</p>
+							<ul class="ftco-social d-flex">
+								<li class="ftco-animate-email"><a href="mailto:williamgracia@gmail.com"><span class="icon-envelope">
+											williamgracia@gmail.com</span></a></li>
+								<li class="ftco-animate-call-william"><a href="#"><span class="icon-phone"><a
+												href="tel:(305) 555-7489"> (305)
+												555-7489</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 ftco-animate">
+					<div class="staff">
+						<div class="img" style="background-image: url(Newimages/Agent6.jpg);"></div>
+						<div class="text pt-4">
+							<h3>Sophia Martinez</h3>
+							<span class="position mb-2">5 Listing</span>
+							<p>I am passionate about my work, but I enjoy painting and quiet evenings with my family.
+							</p>
+							<ul class="ftco-social d-flex">
+								<li class="ftco-animate-email"><a href="mailto:sophiamartinez@gmail.com"><span class="icon-envelope">
+											sophiamartinez@gmail.com</span></a></li>
+								<li class="ftco-animate-call-sophia"><a href="#"><span class="icon-phone"><a
+												href="tel:(954) 555-1234"> (954)
+												555-1234</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-3 ftco-animate">
+					<div class="staff">
+						<div class="img" style="background-image: url(Newimages/Agent8_1.jpg);"></div>
+						<div class="text pt-4">
+							<h3>James Wilson</h3>
+							<span class="position mb-2">8 Listing</span>
+							<p>I am dedicated at work, but I enjoy cooking, playing chess, and talking with friends.</p>
+							<ul class="ftco-social d-flex">
+								<li class="ftco-animate-email"><a href="mailto:jameswilson@gmail.com"><span class="icon-envelope">
+											jameswilson@gmail.com</span></a></li>
+								<li class="ftco-animate-call-james"><a href="#"><span class="icon-phone"><a
+												href="tel:(786) 555-9021"> (786)
+												555-9021</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row mt-5">
+				<div class="col text-center">
+					<div class="block-27">
+						<ul>
+							<li><a href="http://127.0.0.1:5000/agents2">&lt;</a></li>
+							<li class="active"><span>1</span></li>
+							<li><a href="http://127.0.0.1:5000/agents2">2</a></li> -->
+							<!--      <li><a href="#">3</a></li>
+                <li><a href="#">4</a></li>
+                <li><a href="#">5</a></li>      -->
+	<!--						<li><a href="http://127.0.0.1:5000/agents2">&gt;</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section> -->
+	<!--		
+		<section class="ftco-section-parallax">
+      <div class="parallax-img d-flex align-items-center">
+        <div class="container">
+          <div class="row d-flex justify-content-center">
+            <div class="col-md-7 text-center heading-section heading-section-white ftco-animate">
+              <h2>Subcribe to our Newsletter</h2>
+              <p>Stay updated on the latest property listings, market insights, and exclusive offers by subscribing to our newsletter!</p>
+              <div class="row d-flex justify-content-center mt-5">
+                <div class="col-md-8">
+                  <form action="#" class="subscribe-form">
+                    <div class="form-group d-flex">
+                      <input type="text" class="form-control" placeholder="Enter email address">
+                      <input type="submit" value="Subscribe" class="submit px-3">
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+-->
+<footer class="ftco-footer ftco-bg-dark ftco-section">
+	<div class="container">
+	  <div class="row mb-5 d-flex">
+		<div class="col-md">
+		  <div class="ftco-footer-widget mb-4">
+			<h2 class="ftco-heading-2">Elite Mansions</h2>
+			<p>With our in-depth market knowledge and personalized approach, we offer unparalleled real estate solutions, ensuring you make informed decisions and achieve your property goals.</p>
+			<ul class="ftco-footer-social list-unstyled float-md-left float-lft mt-5">
+			  <li class="ftco-animate"><a href="https://x.com/MohammedPaleka4?t=O-YSf1wc3xgbPYLHvfdYGg&s=09"><span class="icon-twitter"></span></a></li>
+			  <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
+			  <li class="ftco-animate"><a href="https://www.instagram.com/hetmakadia01?utm_source=qr&igsh=dTBkc2I2Zmo3NXQz "><span class="icon-instagram"></span></a></li>
+			</ul>
+		  </div>
+		</div>
+		<div class="col-md" >
+		  <div class="ftco-footer-widget mb-4 ml-md-5 text-center">
+			<h2 class="ftco-heading-2">Quick Links</h2>
+			<ul class="list-unstyled text-center">
+			  <li><a href="{{ url_for('home') }}" class="py-2 d-block">Home</a></li>
+			  <li><a href="{{ url_for('properties') }}" class="py-2 d-block">Property</a></li>
+			  <li><a href="{{ url_for('agents') }}" class="py-2 d-block">Agents</a></li>
+			  <li><a href="{{ url_for('about') }}" class="py-2 d-block">About</a></li>
+			  <li><a href="{{ url_for('contact') }}" class="py-2 d-block">Contact</a></li>
+			</ul>
+		  </div>
+		</div>
+	   <!-- <div class="col-md">
+		   <div class="ftco-footer-widget mb-4">
+			<h2 class="ftco-heading-2">Sell</h2>
+			<ul class="list-unstyled">
+			  <li><a href="#" class="py-2 d-block">Sell Your Home</a></li>
+			  <li><a href="#" class="py-2 d-block">Get A Home Valuation</a></li>
+			  <li><a href="#" class="py-2 d-block">Local Home Prices</a></li>
+			  <li><a href="#" class="py-2 d-block">Guides &amp; Rules</a></li>
+			  <li><a href="#" class="py-2 d-block">Others</a></li>
+			</ul>
+		  </div>
+		</div> -->
+		<div class="col-md" style="margin-left: 90px;">
+		  <div class="ftco-footer-widget mb-4">
+			<h2 class="ftco-heading-2">Have a Questions?</h2>
+			<div class="block-23 mb-3">
+			  <ul>
+				<li><span class="icon icon-map-marker"></span><span class="text">789 Estate Ln, Brickell, Miami, FL, USA</span></li>
+				<li><a href="tel:+1 305-555-7890"><span class="icon icon-phone"></span><span class="text">+1 305-555-7890</span></a></li>
+				<li><a href="mailto:info@elitemansions.com"><span class="icon icon-envelope"></span><span class="text">info@elitemansions.com</span></a></li>
+			  </ul>
+			</div>
+		  </div>
+		</div>
+	  </div>
+	  <div class="row">
+		<div class="col-md-12 text-center">
+	  </div>
+	</div>
+  </footer>
+
+
+
+	<!-- loader -->
+	<div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+			<circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+			<circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+				stroke="#F96D00" />
+		</svg></div>
+
+
+	<script src="{{ url_for('static', filename='js/jquery.min.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/jquery-migrate-3.0.1.min.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/popper.min.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/bootstrap.min.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/jquery.easing.1.3.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/jquery.waypoints.min.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/jquery.stellar.min.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/owl.carousel.min.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/jquery.magnific-popup.min.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/aos.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/jquery.animateNumber.min.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/bootstrap-datepicker.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/jquery.timepicker.min.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/scrollax.min.js')}}"></script>
+	<script
+		src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+	<script src="{{ url_for('static', filename='js/google-map.js')}}"></script>
+	<script src="{{ url_for('static', filename='js/main.js')}}"></script>
+
+	{% endblock %}
+</body>
+</html>

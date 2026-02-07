@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <h2>Assign Agent for Lead ID: {{ lead_id }}</h2>
+    <form method="POST" action="/assign_agent/{{ lead_id }}">
+        <div class="form-group">
+            <label for="agent_id">Select Agent:</label>
+            <select class="form-control" id="agent_id" name="agent_id">
+                {% for agent in agents %}
+                <option value="{{ agent.id }}">{{ agent.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Assign Agent</button>
+    </form>
+</div>
+</body>
+</html>

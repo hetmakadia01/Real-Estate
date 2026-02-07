@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITE MANSIONS- LUXURY ENCLAVES</title>
+    <!-- BOXICONS -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- STYLE -->
+    <link rel="stylesheet" href="css/login_style.css">
+</head>
+<body>
+
+        
+    <div class="form-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+        <div class="col col-1">
+            <div class="images-layer">
+                <!--
+                <img src="Newimages/white-outline.png" class="form-image-main">
+                
+                <img src="Newimages/dots.png" class="form-image dots">
+                <img src="Newimages/coin.png" class="form-image coin">
+                <img src="Newimages/cloud.png" class="form-image cloud">
+                <img src="Newimages/spring.png" class="form-image spring">
+                <img src="Newimages/rocket.png" class="form-image rocket">
+                <img src="Newimages/stars.png" class="form-image star"> -->
+                <img src="Newimages/Blue Illustrative Luxury Real Estate Logo.png" class="form-image mainlogo">
+            </div>
+            <p class="featured-words">You Are Few Minutes Way To Boost Your Skills With<span> Elite Mansions</span></p>
+        </div>
+        <div class="col col-2">
+            <div class="btn-box">
+                <button class="btn btn-1" id="login">Sign In</button>
+                <button class="btn btn-2" id="register">Sign Up</button>
+            </div>
+            
+            <!--Login Form Container -->
+            <div class="login-form">
+                <div class="form-title">
+                    <span>Sign In</span>
+                </div>
+                <!-- Add the login form tag here -->
+                <form action="/login" method="POST">
+                    <div class="form-inputs">
+                        <div class="input-box">
+                            <input type="text" class="input-field" name="username" placeholder="Username" required>
+                            <i class="bx bx-user icon"></i>
+                        </div>
+                        <div class="input-box">
+                            <input type="password" class="input-field" name="password" placeholder="Password" required>
+                            <i class="bx bx-lock-alt icon"></i> 
+                        </div>
+                 <!--       <div class="forgot-pass">
+                            <a href="#">Forgot Password?</a>
+                        </div> -->
+                        <div class="input-box">
+                            <button class="input-submit" type="submit">
+                                <span> Sign In</span>
+                                <i class="bx bx-right-arrow-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!--Register Form Container -->
+            <div class="register-form">
+                <div class="form-title">
+                    <span>Create Account</span>
+                </div>
+                <!-- Add the signup form tag here -->
+                <form action="/register" method="POST">
+                    <div class="register-inputs">
+                        <div class="input-box">
+                            <input type="email" class="input-field" name="email" placeholder="Email" required>
+                            <i class="bx bx-envelope icon"></i>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" class="input-field" name="username" placeholder="Username" required>
+                            <i class="bx bx-user icon"></i>
+                        </div>
+                        <div class="input-box">
+                            <input type="password" class="input-field" name="password" placeholder="Password" required>
+                            <i class="bx bx-lock-alt icon"></i>
+                        </div>
+                   <!--     <div class="forgot-pass">
+                            <a href="#">Forgot Password</a>
+                        </div>  -->
+                        <div class="input-box">
+                            <button class="input-submit" type="submit">
+                                <span> Sign Up</span>
+                                <i class="bx bx-right-arrow-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/loginmain.js"></script>
+    <script>
+        window.setTimeout(function() {
+            $(".alert").fadeTo(500, 0).slideUp(500, function(){
+                $(this).remove(); 
+            });
+        }, 5000);
+    </script>
+    
+</body>
+</html>

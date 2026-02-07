@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Properties</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_properties.css') }}">
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+    <div class="container">
+        <h1>Properties</h1>
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Property Image</th>
+                    <th>Title</th>
+                    <th>Location</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for property in properties %}
+                <tr>
+                    <!-- Property Image -->
+                    <td>
+                        <img src="{{ url_for('static', filename='uploads/' + (property[9].split(',')[0] or 'default_property.jpg')) }}" alt="Property Image" width="50" height="50" class="rounded-circle">
+                    </td>
+                    <!-- Title -->
+                    <td>{{ property[1] }}</td>
+                    <!-- Location -->
+                    <td>{{ property[12] }}</td>
+                    <!-- Price -->
+                    <td>{{ property[5] }}</td>
+                    <!-- Actions (Edit/Delete) -->
+                    <td>
+                        <!-- Edit Property -->
+                        <button class="btn btn-primary" data-property-id="{{ property[0] }}" onclick="openEditModal(event)">Edit</button>
+            
+                        <!-- Delete Property -->
+                        <form action="{{ url_for('delete_property', id=property[0]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this property?');" style="display:inline;">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <!-- Pagination Controls -->
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="{{ url_for('admin_properties', page=page-1) }}" class="btn btn-secondary">Previous</a>
+            {% endif %}
+            <span>Page {{ page }}</span>
+            {% if has_next %}
+                <a href="{{ url_for('admin_properties', page=page+1) }}" class="btn btn-secondary">Next</a>
+            {% endif %}
+        </div>
+        
+        <!-- Edit Property Modal -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeEditModal()">&times;</span>
+        <form action="{{ url_for('update_property') }}" method="POST" id="editPropertyForm">
+            <input type="hidden" name="id" id="editPropertyId">
+
+            <!-- Title -->
+            <label for="editTitle">Title:</label>
+            <input type="text" name="property_name" id="editTitle" required>
+
+            <!-- Location -->
+            <label for="editLocation">Location:</label>
+            <input type="text" name="address" id="editLocation" required>
+
+            <!-- Price -->
+            <label for="editPrice">Price:</label>
+            <input type="number" name="property_price" id="editPrice" required>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-success">Update</button>
+        </form>
+    </div>
+</div>
+        
+       <!-- JavaScript for Edit Modal -->
+       <script>
+        function openEditModal(event) {
+            const propertyId = event.target.getAttribute('data-property-id');
+    
+            // Fetch property details via the Flask endpoint and populate the form
+            fetch(`/admin_properties/${propertyId}`)
+                .then(response => response.json())
+                .then(property => {
+                    // Pre-fill the modal form fields with the current property data
+                    document.getElementById('editPropertyId').value = property.id;  // property_id
+                    document.getElementById('editTitle').value = property.property_name || '';  // title
+                    document.getElementById('editLocation').value = property.address || '';   // location
+                    document.getElementById('editPrice').value = property.property_price || '';     // price
+    
+                    // Show the modal
+                    document.getElementById('editModal').style.display = 'block';
+                })
+                .catch(error => {
+                    console.error('Error fetching property details:', error);
+                });
+        }
+    
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+    </script>
+    <script>
+        // Automatically hide flash messages after 5 seconds
+setTimeout(function() {
+    let flashMessages = document.querySelector('.flash-messages');
+    if (flashMessages) {
+        flashMessages.style.display = 'none';
+    }
+}, 5000);  // 5 seconds
+
+    </script>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Agent</title>
+    <link rel="stylesheet" href="assets/css/add_agent.css">
+    <form action="/admin_add_agent" method="POST" id="add_agent"></form>
+</head>
+<body>
+<!--    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="flashes">
+        {% for category, message in messages %}
+          <li class="flash {{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% endwith %} -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="container">
+        <h1>Add New Agent</h1>
+        <!--form id="add_agent" -->
+        <form action="http://127.0.0.1:5000/admin_add_agent" method="POST" enctype="multipart/form-data" id="add_agent_form">
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <h2>Personal Information</h2>
+                <div class="row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Enter first name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="middleName">Middle Name</label>
+                        <input type="text" id="middleName" name="middleName" placeholder="Enter middle name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Enter last name" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required>
+                        <span id="phoneError" style="color: red; display: none;">Please enter a valid phone number with country code (e.g., +1 1234567890).</span>
+                    </div>
+                    
+                    
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="resAddress">Residential Address</label>
+                        <input type="text" id="resAddress" name="resAddress" placeholder="Enter residential address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nationality">Nationality</label>
+                        <input type="text" id="nationality" name="nationality" placeholder="Enter nationality" required>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="media">Profile Photo</label>
+                    <div id="media-upload" class="upload-area">
+                        Click here to upload media
+                    </div>
+                    <input type="file" id="media-input" name="media-input" accept="image/*" style="display: none;">
+                </div>
+            </div>
+
+
+
+            <!-- Professional Information Section -->
+            <div class="form-section">
+                <h2>Professional Information</h2>
+                <div class="row">
+                    <div class="form-group">
+                        <label for="agentId">Agent ID</label>
+                        <input type="text" id="agentId" name="agentId" placeholder="Enter agent ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateOfJoining">Date of Joining</label>
+                        <input type="date" id="dateOfJoining" name="dateOfJoining" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">Experience (Years)</label>
+                        <input type="number" id="experience" name="experience" min="0" placeholder="Years of experience" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="specialization">Specialization</label>
+                        <select id="specialization" name="specialization" required>
+                            <option value="">Select specialization</option>
+                            <option value="Residential">Residential</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Industrial">Industrial</option>
+                            
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="salary">Salary (USD)</label>
+                        <input type="number" id="salary" name="salary" placeholder="Enter salary" required>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="form-group full-width">
+                <label for="media">ID Proof</label>
+                <div id="media-upload1" class="upload-area">
+                    Click here to upload media
+                </div>
+                <input type="file" id="media-input1" name="media-input1" accept="application/pdf, image/*" style="display: none;">
+            </div>
+
+            <!-- Submit and Cancel buttons -->
+            <div class="form-group buttons">
+                <button type="submit" class="btn submit-btn">Submit</button>
+                <button type="reset" class="btn cancel-btn">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="assets/js/add_agent.js"></script>
+    <script>
+        window.setTimeout(function() {
+            $(".flash-messages").fadeTo(500, 0).slideUp(500, function(){
+                $(this).remove(); 
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

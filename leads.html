@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leads Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-messages">
+{% for category, message in messages %}
+  <div class="alert alert-{{ category }}">
+    {{ message }}
+  </div>
+{% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+        <h2 class="my-4">Leads Management</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Property Name</th>
+                    <th>User Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Message</th>
+                    <th>Inquiry Date</th>
+                    <th>Assigned Agent</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lead in leads %}
+                <tr>
+                    <td>{{ lead[8]}}</td>
+                    <td>{{ lead[2]}}</td>
+                    <td>{{ lead[3] }}</td>
+                    <td>{{ lead[4] }}</td>
+                    <td>{{ lead[5] }}</td>
+                    <td>{{ lead[6] }}</td>
+                    <td>
+                        {% if lead[9] and lead[10] and lead[7] == 'Open' %}
+                            {{ lead[9] }} {{ lead[10] }}
+                            <a href="{{ url_for('assign_agent', lead_id=lead[0]) }}" class="btn btn-primary">Reassign Agent</a>
+                        {% elif lead[9] and lead[10] and lead[7] != 'Open' %}
+                            {{ lead[9] }} {{ lead[10] }}
+                        {% else %}
+                            <a href="{{ url_for('assign_agent', lead_id=lead[0]) }}" class="btn btn-primary">Assign Agent</a>
+                        {% endif %}
+                    </td>
+                    <td>{{ lead[7] }}</td>
+                    <td>
+                        {% if lead[7] != 'Closed' %}
+                        <a href="{{ url_for('close_lead', lead_id=lead[0]) }}" class="btn btn-success">Close Lead</a>
+                        {% else %}
+                        <form action="{{ url_for('reopen_lead', lead_id=lead[0]) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-warning">Reopen Lead</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        window.setTimeout(function() {
+            $(".alert").fadeTo(500, 0).slideUp(500, function(){
+                $(this).remove(); 
+            });
+        }, 5000);
+      </script>
+</body>
+</html>

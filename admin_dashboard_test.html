@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-sidebar-color="dark" data-topbar-color="light" data-sidebar-view="default">
+
+<head>
+    <meta charset="utf-8">
+    <title>Dashboard | Elite Mansions - Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="MyraStudio" name="author">
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="Newimages/logo.png">
+
+    <!-- App css -->
+    <link href="assets/css/theme.min.css" rel="stylesheet" type="text/css">
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css">
+
+    <!-- Head Js -->
+    <script src="assets/js/head.js"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+
+        <!-- Sidenav Menu Start -->
+        <div class="app-menu">
+
+            <!-- Brand Logo -->
+            <a href="{{ url_for('admin_dashboard') }}" class="logo-box">
+       <!--         <img src="assets/images/logo-light.png" class="logo-light h-6" alt="Light logo">  -->
+                <img src="assets/images/logo-dark.png" class="logo-dark h-6" alt="Dark logo">
+            </a>
+
+            <!--- Menu -->
+            <div data-simplebar>
+                <ul class="menu" data-fc-type="accordion">
+                    <li class="menu-title">Menu</li>
+
+                    <li class="menu-item">
+                        <a href="{{ url_for('admin_dashboard') }}" class="menu-link waves-effect">
+                            <span class="menu-icon"><i class="ph-duotone ph-house"></i></span>
+                            <span class="menu-text"> Dashboard </span>
+                            <span class="badge bg-primary rounded ms-auto">01</span>
+                        </a>
+                    </li>
+                    <li class="menu-title">Custom</li>
+
+                    <li class="menu-item">
+                        <a href="javascript:void(0)" data-fc-type="collapse" class="menu-link waves-effect">
+                            <span class="menu-icon"><i class="ph-duotone ph-file"></i></span>
+                            <span class="menu-text"> Users </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+
+                        <ul class="sub-menu hidden">
+                            <li class="menu-item">
+                                <a href="{{ url_for('admin_users') }}" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">Users Management</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="javascript:void(0)" data-fc-type="collapse" class="menu-link waves-effect">
+                            <span class="menu-icon"><i class="ph-duotone ph-file"></i></span>
+                            <span class="menu-text"> Agents </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+
+                        <ul class="sub-menu hidden">
+                            <li class="menu-item">
+                                <a href="http://127.0.0.1:5000/admin_add_agent" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">Add Agent</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ url_for('admin_agents') }}" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">All Agents</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="javascript:void(0)" data-fc-type="collapse" class="menu-link waves-effect">
+                            <span class="menu-icon"><i class="ph-duotone ph-file"></i></span>
+                            <span class="menu-text"> Properties </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+
+                        <ul class="sub-menu hidden">
+                            <li class="menu-item">
+                                <a href="http://127.0.0.1:5000/admin_add_property" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">Add Properties</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ url_for('admin_properties') }}" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">All Properties</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="javascript:void(0)" data-fc-type="collapse" class="menu-link waves-effect">
+                            <span class="menu-icon"><i class="ph-duotone ph-file"></i></span>
+                            <span class="menu-text">Inquiries</span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                    
+                        <ul class="sub-menu hidden">
+                            <li class="menu-item">
+                                <a href="{{ url_for('admin_leads') }}" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">Manage Inquiries</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ url_for('assign_agent', lead_id=1) }}" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">Assign Agent</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ url_for('close_lead', lead_id=1) }}" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">Close Inquiry</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    
+                    <li class="menu-item">
+                        <a href="javascript:void(0)" data-fc-type="collapse" class="menu-link waves-effect">
+                            <span class="menu-icon"><i class="ph-duotone ph-sign-in"></i></span>
+                            <span class="menu-text"> Auth Pages </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+
+                        <ul class="sub-menu hidden">
+                            <li class="menu-item">
+                                <a href="auth-login.html" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">Log In</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="auth-register.html" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">Register</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="auth-recoverpw.html" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">Recover Password</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="auth-lock-screen.html" class="menu-link">
+                                    <span class="menu-dot"></span>
+                                    <span class="menu-text">Lock Screen</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>    
+            </div>
+        </div> 
+        <!-- Sidenav Menu End  -->
+
+        <!-- Start Page Content here -->
+        <div class="app-content">
+
+            <!-- Topbar Start -->
+            <header class="app-header flex items-center px-5 gap-4">
+
+                <!-- Brand Logo -->
+                <a href="{{ url_for('admin_dashboard') }}" class="logo-box">
+                    <img src="assets/images/logo-sm.png" class="h-6" alt="Small logo">
+                </a>
+
+                <!-- Sidenav Menu Toggle Button -->
+                <button id="button-toggle-menu" class="nav-link p-2 waves-effect me-auto">
+                    <span class="sr-only">Menu Toggle Button</span>
+                    <span class="flex items-center justify-center h-6 w-6">
+                        <i class="ph ph-list text-2xl"></i>
+                    </span>
+                </button>
+
+                <!-- Topbar Search -->
+                <div class="md:flex hidden items-center relative">
+                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                        <i class="ph ph-magnifying-glass text-base"></i>
+                    </div>
+                    <input type="search" class="form-input px-8 rounded-full  bg-gray-500/10 border-transparent focus:border-transparent" placeholder="Search...">
+                    <button type="button" class="absolute inset-y-0 end-0 flex items-center pe-3">
+                      <!--  <i class="ph ph-microphone text-base hover:text-black"></i>
+           -->         </button>
+                </div>
+                <a href="{{ url_for('home') }}" class="btn btn-primary">Go to Main Website</a>
+
+                <!-- Profile Dropdown Button -->
+                <div class="relative">
+                    <button data-fc-type="dropdown" data-fc-placement="bottom-end" type="button" class="nav-link flex items-center gap-2.5 waves-effect p-2">
+                        <img src="assets/images/users/avatar-6.jpg" alt="user-image" class="rounded-full h-8 w-8">
+                        <span class="md:flex items-center hidden">
+                            <span class="font-medium text-base">{{ username }}</span>
+                            <i class='ph ph-chevron-down'></i>
+                        </span>
+                    </button> 
+                    <div class="fc-dropdown fc-dropdown-open:opacity-100 hidden opacity-0 w-40 z-50 transition-[margin,opacity] duration-300 mt-2 bg-white shadow-lg border rounded-lg p-2">
+                        <a class="flex items-center py-2 px-3 rounded-md text-sm text-gray-800 hover:bg-gray-100" href="{{ url_for('logout') }}">
+                            Log Out
+                        </a>
+                    </div>
+                </div>
+            </header>
+            <!-- Topbar End -->
+
+            <main class="p-6">
+
+                <!-- Page Title Start -->
+                <div class="flex justify-between items-center mb-6">
+                    <h4 class="text-slate-900 text-lg font-medium">Dashboard</h4>
+
+                    <div class="md:flex hidden items-center gap-3 text-sm font-semibold">
+                        <a href="#" class="text-sm font-medium text-slate-700">ELITE MANSIONS</a>
+                        <i class="bx bx-chevron-right text-lg flex-shrink-0 text-slate-400"></i>
+                        <a href="#" class="text-sm font-medium text-slate-700">Menu</a>
+                        <i class="bx bx-chevron-right text-lg flex-shrink-0 text-slate-400"></i>
+                        <a href="#" class="text-sm font-medium text-slate-700" aria-current="page">Dashboard</a>
+                    </div>
+                </div>
+                <!-- Page Title End -->
+
+                <div class="container-fluid">
+                    <div class="row">
+                        <!-- Cards for statistics -->
+                        <div class="col-md-3">
+                            <div class="card text-white bg-info mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Total Agents</h5>
+                                    <p class="card-text">{{ total_agents }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-white bg-success mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Total Users</h5>
+                                    <p class="card-text">{{ total_users }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-white bg-warning mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Total Properties</h5>
+                                    <p class="card-text">{{ total_properties }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-white bg-primary mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Total Sales Revenue</h5>
+                                    <p class="card-text">${{ total_sales_revenue }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <!-- Pie Chart for Revenue Breakdown -->
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Revenue Breakdown</h5>
+                                    <canvas id="revenuePieChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pie Chart for Property type -->
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Types of Properties</h5>
+                                    <canvas id="propertyTypePieChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <!-- Table for Recent Properties Added -->
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Recent Properties</h5>
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Property Name</th>
+                                                <th>Location</th>
+                                                <th>Price</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for property in recent_properties %}
+                                            <tr>
+                                                <td>{{ loop.index }}</td>
+                                                <td>{{ property[1] }}</td>
+                                                <td>{{ property[12] }}</td>
+                                                <td>{{ property[5] }}</td>
+                                                <td>{{ property[4] }}</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>        
+                <!-- end row -->
+
+
+                
+
+
+            <!-- Footer Start -->
+            <footer class="footer h-16 flex items-center px-6 bg-white border-t border-gray-200 mt-auto">
+                <div class="flex md:justify-between justify-center w-full gap-4">
+                    <div>
+                        <p class="text-sm font-medium"><script>document.write(new Date().getFullYear())</script> © Elite Mansions</p>
+                    </div>
+                    <div class="md:flex hidden gap-2 item-center md:justify-end">
+                        <p class="text-sm font-medium">Design &amp; Develop by <a href="#" class="text-primary">Elite Mansions</a></p>
+                    </div>
+                </div>
+            </footer>
+            <!-- Footer End -->
+
+        </div>
+        <!-- End Page content -->
+
+    </div>
+
+    <!-- Plugin Js -->
+    <script src="assets/libs/jquery/jquery.min.js"></script>
+    <script src="assets/libs/simplebar/simplebar.min.js"></script>
+    <script src="assets/libs/node-waves/waves.min.js"></script>
+    <script src="assets/libs/@frostui/tailwindcss/frostui.js"></script>
+
+    <!-- App Js -->
+    <script src="assets/js/app.js"></script>
+
+    <!-- Apexcharts js -->
+    <script src="assets/libs/apexcharts/apexcharts.min.js"></script>
+
+    <!-- Morris Js-->
+    <script src="assets/libs/morris.js/morris.min.js"></script>
+
+    <!-- Raphael Js-->
+    <script src="assets/libs/raphael/raphael.min.js"></script>
+
+    <!-- Dashboard Project Page js -->
+    <script src="assets/js/pages/dashboard.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    
+    <!-- Chart.js Scripts -->
+    <script>
+        var totalSalesRevenue = JSON.parse('{{ total_sales_revenue | tojson | safe }}');
+        var totalRentRevenue = JSON.parse('{{ total_rent_revenue | tojson | safe }}');
+        
+        var pieCtx = document.getElementById('revenuePieChart').getContext('2d');
+        var revenuePieChart = new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Sales Revenue', 'Rent Revenue'],
+                datasets: [{
+                    data: [totalSalesRevenue, totalRentRevenue],
+                    backgroundColor: ['#007bff', '#ffc107'],
+                }]
+            }
+        });
+        var propertyTypes = JSON.parse('{{ property_types | tojson | safe }}');
+        var labels = [];
+        var data = [];
+
+        for (var i = 0; i < propertyTypes.length; i++) {
+            labels.push(propertyTypes[i][0]);
+            data.push(propertyTypes[i][1]);
+        }
+
+        var ctx = document.getElementById('propertyTypePieChart').getContext('2d');
+        var propertyTypePieChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.2)',
+                        'rgba(54, 162, 235, 0.2)',
+                        'rgba(255, 206, 86, 0.2)',
+                        'rgba(75, 192, 192, 0.2)',
+                        'rgba(153, 102, 255, 0.2)',
+                        'rgba(255, 159, 64, 0.2)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            }   
+        });
+    </script>
+
+</body>
+
+</html>

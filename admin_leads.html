@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leads Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <h2>Inquiries Management</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Lead ID</th>
+                <th>Property Name</th>
+                <th>Customer Name</th>
+                <th>Status</th>
+                <th>Agent</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lead in leads %}
+        <tr>
+            <td>{{ lead[0] }}</td>
+            <td>{{ lead[8] }}</td>
+            <td>{{ lead[2] }}</td>
+            <td>{{ lead['status'] }}</td>
+            <td>{% if lead['agent_name'] %} {{ lead['agent_name'] }} {% else %} Unassigned {% endif %}</td>
+            <td>
+                <a href="{{ url_for('assign_agent', lead_id=1) }}" class="btn btn-sm btn-primary">Assign Agent</a>
+                <a href="{{ url_for('close_lead', lead_id=1) }}" class="btn btn-sm btn-secondary">Close Lead</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

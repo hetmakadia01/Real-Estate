@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_users.css') }}">
+</head>
+<body>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+    <div class="container">
+        <h1>Users</h1>
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <!-- Username -->
+                    <td>{{ user[1] }}</td>
+                    <!-- Email -->
+                    <td>{{ user[3] }}</td>
+                    <!-- Actions (Edit/Delete) -->
+                    <td>
+                        <!-- Edit User -->
+                        <button class="btn btn-primary" data-user-id="{{ user[0] }}" onclick="openEditModal(event)">Edit</button>
+
+                        <!-- Delete User -->
+                        <form action="{{ url_for('delete_user', id=user[0]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?');" style="display:inline;">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Edit User Modal -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeEditModal()">&times;</span>
+                <form method="POST" id="editUserForm">
+                    <input type="hidden" name="id" id="editUserId">
+
+                    <!-- Username -->
+                    <label for="editUsername">Username:</label>
+                    <input type="text" name="username" id="editUsername" required>
+
+                    <!-- Password Field -->
+                    <label for="editPassword">New Password (leave blank if unchanged):</label>
+                    <input type="password" name="password" id="editPassword">
+
+                    <!-- Email -->
+                    <label for="editEmail">Email:</label>
+                    <input type="email" name="email" id="editEmail" required>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-success">Update</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- JavaScript for Edit Modal -->
+        <script>
+            function openEditModal(event) {
+                const userId = event.target.getAttribute('data-user-id');
+                
+                // Fetch user details via the Flask endpoint and populate the form
+                fetch(`/admin_users/${userId}`)
+                    .then(response => response.json())
+                    .then(user => {
+                        // Pre-fill the modal form fields with the current user data
+                        document.getElementById('editUserId').value = user[0];  // id
+                        document.getElementById('editUsername').value = user[1] || '';  // username
+                        document.getElementById('editEmail').value = user[3] || '';     // email
+
+                        // Set the form action dynamically using the user ID
+                        const form = document.getElementById('editUserForm');
+                        form.action = `/admin_users/${user[0]}`;  // Dynamically set the action
+
+                        // Show the modal
+                        document.getElementById('editModal').style.display = 'block';
+                    })
+                    .catch(error => {
+                        console.error('Error fetching user details:', error);
+                    });
+            }
+
+            function closeEditModal() {
+                document.getElementById('editModal').style.display = 'none';
+            }
+        </script>
+        <script>
+            // Automatically hide flash messages after 5 seconds
+setTimeout(function() {
+    let flashMessages = document.querySelector('.flash-messages');
+    if (flashMessages) {
+        flashMessages.style.display = 'none';
+    }
+}, 5000);  // 5 seconds
+
+        </script>
+    </div>
+
+</body>
+</html>
